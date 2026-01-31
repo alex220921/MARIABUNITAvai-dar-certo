@@ -1,0 +1,175 @@
+:root{
+  --pink-glow: rgba(255,20,147,0.5);
+  --pink-glow-strong: rgba(255,20,147,0.85);
+  --primary: #FF1493;
+  --bg: #0D0D0D;
+}
+html,body,#app{height:100%}
+body{
+  background: var(--bg);
+  color: #FAFAFA;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* Header */
+.backdrop-blur { backdrop-filter: blur(6px); }
+/* Diagonal sections */
+.clip-top{ clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%); margin-top: -5rem; padding-top:8rem; }
+.clip-bottom{ clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); margin-bottom:-5rem; padding-bottom:8rem; }
+
+/* Glow effects */
+.glow { box-shadow: 0 0 20px var(--pink-glow); }
+.glow-strong { box-shadow: 0 0 30px var(--pink-glow-strong), 0 0 60px rgba(255,20,147,0.4); }
+
+/* Badge */
+.badge {
+  background: rgba(255,20,147,0.12);
+  border: 1px solid rgba(255,20,147,0.5);
+  color: var(--pink-glow-strong);
+  font-family: Montserrat, sans-serif;
+  letter-spacing: .18em;
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.35rem .6rem;
+  border-radius: 999px;
+  font-size:.75rem;
+  font-weight:600;
+}
+
+/* Product card glass */
+.card-glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,20,147,0.14);
+  backdrop-filter: blur(6px);
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+.card-glass:hover{
+  transform: translateY(-8px);
+  border-color: rgba(255,20,147,0.32);
+  box-shadow: 0 12px 30px rgba(255,20,147,0.04);
+}
+
+/* Hero area: use the ornamental nails image as a wallpaper confined to the hero section,
+   with a strong left-to-right gradient overlay so text stays fully legible and no content below is overlapped. */
+.hero-bg{
+  position: relative;
+  background-color: #0D0D0D;
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 30%, rgba(0,0,0,0.4) 100%),
+    url('/Gemini_Generated_Image_5djh7n5djh7n5djh (1) - Editado.png');
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  /* keep the image visually attached to the hero only */
+  background-attachment: scroll;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Gradient overlay (horizontal) to ensure maximum contrast near the text column;
+   stronger on the left, softens toward the image on the right */
+.hero-bg::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(0,0,0,0.98) 0%,
+    rgba(0,0,0,0.9) 10%,
+    rgba(0,0,0,0.7) 22%,
+    rgba(0,0,0,0.45) 38%,
+    rgba(255,20,147,0.04) 62%,
+    rgba(0,0,0,0) 100%);
+  mix-blend-mode: normal;
+  z-index: 1;
+}
+
+/* Subtle radial pink hint for premium feel without harming legibility */
+.hero-bg::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 40% at 80% 50%, rgba(255,20,147,0.04), transparent 20%);
+  z-index: 1;
+}
+
+/* Ensure text sits above background overlays */
+.hero-text { position: relative; z-index: 2; }
+
+/* Mobile: darker overlay on smaller screens to preserve legibility */
+@media (max-width: 767px){
+  .hero-bg{
+    background-position: center center;
+  }
+  .hero-bg::after{
+    background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.95) 100%);
+    mix-blend-mode: normal;
+  }
+  /* make the ornamental image stack visually but not push content; keeps hero layout compact */
+  .hero-inner { display: block; }
+
+  /* map responsive height on small screens */
+  .map-wrap { height: 220px; }
+  .map-wrap iframe { min-height: 220px; }
+}
+
+/* Image hover overlay */
+.img-hover-overlay{
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 100%);
+  opacity:0; transition:opacity .25s;
+}
+.img-wrap:hover .img-hover-overlay { opacity:1; }
+
+/* Small utilities */
+.smooth-scroll { scroll-behavior: smooth; }
+.reveal { opacity:0; transform: translateY(12px); transition: all .6s ease; }
+.reveal.show { opacity:1; transform: translateY(0); }
+
+/* Responsive tweaks per spec */
+@media (max-width:640px){
+  .hero-inner{ padding-top:60px; }
+  .badge{ font-size:.68rem; }
+}
+
+/* Make "Como chegar" button clearly pink with white text and noticeable hover/active states */
+#btn-directions,
+button#btn-directions {
+  /* vivid pink background with subtle gradient for depth, enforced */
+  background: linear-gradient(90deg, var(--primary), #ff66b2) !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 0.9rem 1.1rem !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  box-shadow: 0 8px 20px rgba(255,20,147,0.18), 0 2px 6px rgba(0,0,0,0.35);
+  transition: transform .18s ease, box-shadow .18s ease, opacity .12s ease, filter .12s ease;
+}
+
+#btn-directions:hover,
+button#btn-directions:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(255,20,147,0.22);
+  opacity: 0.98;
+  filter: saturate(1.05);
+}
+
+#btn-directions:active,
+button#btn-directions:active{
+  transform: translateY(0);
+  box-shadow: 0 6px 12px rgba(255,20,147,0.12);
+  opacity: 0.95;
+}
+
+/* Footer border top */
+footer { border-top: 1px solid rgba(255,20,147,0.2); }
